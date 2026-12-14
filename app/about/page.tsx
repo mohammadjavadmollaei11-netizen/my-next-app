@@ -1,68 +1,40 @@
-"use client";
-
-import { useState } from "react";
-
 export default function AboutPage() {
-  const [bio, setBio] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>("");
-
-  async function handleGenerateBio() {
-    setLoading(true);
-    setError("");
-
-    try {
-      const res = await fetch("/api/about", {
-        method: "POST",
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.error || "مشکلی پیش آمد.");
-      } else {
-        setBio(data.text);
-      }
-    } catch {
-      setError("خطا در برقراری ارتباط با صفحه یا سرور.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <main
-      className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6"
       dir="rtl"
+      className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6"
     >
-      <div className="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-lg">
+      <section className="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-6">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold">درباره من</h1>
+          <span className="inline-block text-xs px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            درباره من
+          </span>
+          <h1 className="text-3xl font-bold">محمدجواد</h1>
           <p className="text-slate-300 text-sm leading-7">
-            من در حال یادگیری عمیق React، Next.js، مدیریت وضعیت (State Management) و مفاهیم شبکه هستم و این صفحه با اتصال به OpenRouter ساخته شده است.
+            فارغ‌التحصیل مدیریت بازرگانی با سابقه کار در حوزه‌های اجرایی. در حال یادگیری گام‌به‌گام توسعه وب مدرن با React، Next.js، TypeScript و Tailwind CSS هستم.
           </p>
         </div>
 
-        <button
-          onClick={handleGenerateBio}
-          disabled={loading}
-          className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium transition cursor-pointer"
-        >
-          {loading ? "در حال تولید متن با OpenRouter..." : "تولید معرفی با OpenRouter"}
-        </button>
-
-        {error && (
-          <div className="p-3 rounded-xl bg-red-950/60 border border-red-800 text-red-200 text-sm">
-            {error}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/70 space-y-1.5">
+            <h2 className="font-semibold text-sm text-slate-100">
+              مسیر یادگیری
+            </h2>
+            <p className="text-slate-300 text-xs leading-6">
+              React، Next.js، TypeScript، Tailwind CSS، Git و GitHub، مدیریت وضعیت و مفاهیم پایه شبکه.
+            </p>
           </div>
-        )}
 
-        {bio && (
-          <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700 text-slate-100 text-sm leading-8 whitespace-pre-line">
-            {bio}
+          <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/70 space-y-1.5">
+            <h2 className="font-semibold text-sm text-slate-100">
+              شیوه کار
+            </h2>
+            <p className="text-slate-300 text-xs leading-6">
+              یادگیری عمیق و مرحله‌به‌مرحله، نوشتن کد تمیز و خوانا، و ثبت نکات مهم در دفترچه.
+            </p>
           </div>
-        )}
-      </div>
+        </div>
+      </section>
     </main>
   );
 }
